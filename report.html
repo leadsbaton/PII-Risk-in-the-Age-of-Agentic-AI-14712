@@ -3,8 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>Data Backup & Recovery 360 Innovation Forum
-    </title>
+    <title>PII Risk in the Age of Agentic AI</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -39,7 +38,7 @@
     <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-16">
         <section class="bg-white rounded-2xl shadow-card p-6 sm:p-10">
             <h1 class="text-2xl font-semibold mb-4">
-                Data Backup & Recovery 360 Innovation Forum
+                PII Risk in the Age of Agentic AI
             </h1>
             <p class="mt-2 text-sm sm:text-base text-gray-600">
                 <strong>Thank you for your interest in DBTA Downloads/Webinars!</strong>
@@ -47,7 +46,7 @@
 
             <form id="contactForm" class="mt-8 grid grid-cols-1 gap-5 max-w-xl">
                 <!-- Identify this as Form 1 -->
-                <input type="hidden" name="form_name" value="Data Backup & Recovery 360 Innovation Forum" />
+                <input type="hidden" name="form_name" value="PII Risk in the Age of Agentic AI" />
                 <div>
                     <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
                     <input id="name" name="name" type="text" autocomplete="name" required
@@ -134,7 +133,7 @@
         const EMAIL_SERVICE_ID = "service_z09fuxl";
         const EMAIL_TEMPLATE_ID = "template_sgg6gwp";
 
-        const LINK_URL = "https://share.vidyard.com/watch/DGUtf56sVFunhTw2jcHP75";
+        const PDF_LINK = " https://leadsbaton.github.io/PII-Risk-in-the-Age-of-Agentic-AI-14712/assets/images/PII-Risk-in-the-Age-of-Agentic-AI.pdf";
 
         /* ---------------------------------------------------------
            Boot
@@ -224,13 +223,19 @@
                 setLoading(true);
                 await emailjs.send(EMAIL_SERVICE_ID, EMAIL_TEMPLATE_ID, payload);
 
-                showToast("Success! Redirecting to the webinar...");
-                form.classList.add('hidden');
+                
+                showToast("Thank you! Your submission has been received.");
 
-                // ✅ Redirect to Gartner link
-                setTimeout(() => {
-                    window.location.href = LINK_URL;
-                }, 1200);
+                // reset form
+                form.reset();
+
+               // Direct download instead of web view
+                const link = document.createElement('a');
+                link.href = PDF_LINK;
+                link.download = PDF_LINK.split('/').pop() || 'PII-Risk-in-the-Age-of-Agentic-AI.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
 
             } catch (err) {
                 console.error('EmailJS Error:', err);
